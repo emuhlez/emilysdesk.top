@@ -982,7 +982,14 @@ function proxyCacheSet(url: string, blobUrl: string) {
 }
 
 // URLs that should be prefetched on first load (sidebar bookmarks + saved links)
+/* Personal site. The apex redirects to www; /api/iframe-check follows
+ * redirects, so the proxied fetch resolves either way. Declared here so the
+ * sidebar tab and the prefetch list below use one identical string, which is
+ * what the proxy cache is keyed on. */
+const PORTFOLIO_URL = 'https://emilyhopeis.cool'
+
 const BOOKMARK_URLS = [
+  PORTFOLIO_URL,
   'https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic',
   'https://devforum.roblox.com/t/announcing-planning-mode-for-roblox-assistant/4580715',
   'https://www.youtube.com/watch?v=PVlCHE9pc50&t=12915',
@@ -1655,6 +1662,9 @@ export function ArcWindow({
       ] },
       { type: 'folder', id: -9, label: 'Folders', expanded: false, children: [
         { type: 'tab', id: -10, url: 'https://devforum.roblox.com/t/beta-keep-your-assets-organized-with-asset-manager-folders/4656525', title: '[Beta] Keep Your Assets Organized With Asset Manager Folders' },
+      ] },
+      { type: 'folder', id: -16, label: 'Portfolio', expanded: false, children: [
+        { type: 'tab', id: -17, url: PORTFOLIO_URL, title: 'Emily Louie' },
       ] },
     ] },
     { type: 'folder', id: -4, label: '2025', expanded: true, children: [
