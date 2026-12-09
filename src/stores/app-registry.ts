@@ -80,12 +80,14 @@ export const APP_REGISTRY: Record<string, AppDefinition> = {
 /** Ordered list of app IDs for dock rendering (excluding trash, which is after the divider).
  *
  *  `figma` is intentionally hidden until its app surface is built. Re-enable
- *  by inserting `'figma'` between `roblox-studio` and `notes`. */
+ *  by inserting `'figma'` between `roblox-studio` and `notes`.
+ *
+ *  `messages` is intentionally hidden. The app and its registry entry are
+ *  kept intact. Re-enable by appending `'messages'` after `'photos'`. */
 export const DOCK_ORDER: string[] = [
   'finder',
   'arc',
   'roblox-studio',
   'notes',
   'photos',
-  'messages',
 ]
