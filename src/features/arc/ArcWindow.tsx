@@ -1654,6 +1654,10 @@ export function ArcWindow({
 
   const [searchOpen, setSearchOpen] = useState(false)
   const [sidebarItems, setSidebarItems] = useState<SidebarNode[]>([
+    { type: 'tab', id: -17, url: PORTFOLIO_URL, title: 'Emily Louie' },
+    { type: 'folder', id: -18, label: 'Build', expanded: true, children: [
+      { type: 'tab', id: -19, url: 'https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond', title: 'Scaling BUILD for the US and Beyond' },
+    ] },
     { type: 'folder', id: -1, label: '2026', expanded: true, children: [
       { type: 'folder', id: -2, label: 'Agentic Studio', expanded: true, children: [
         { type: 'tab', id: 0, url: 'https://www.youtube.com/watch?v=8IcYpOl4Sdk&t=755', title: 'Tech Talks EP33 | The Future of Agentic Game Creation' },
@@ -1662,9 +1666,6 @@ export function ArcWindow({
       ] },
       { type: 'folder', id: -9, label: 'Folders', expanded: false, children: [
         { type: 'tab', id: -10, url: 'https://devforum.roblox.com/t/beta-keep-your-assets-organized-with-asset-manager-folders/4656525', title: '[Beta] Keep Your Assets Organized With Asset Manager Folders' },
-      ] },
-      { type: 'folder', id: -16, label: 'Portfolio', expanded: false, children: [
-        { type: 'tab', id: -17, url: PORTFOLIO_URL, title: 'Emily Louie' },
       ] },
     ] },
     { type: 'folder', id: -4, label: '2025', expanded: true, children: [
