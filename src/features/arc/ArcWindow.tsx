@@ -1655,10 +1655,10 @@ export function ArcWindow({
   const [searchOpen, setSearchOpen] = useState(false)
   const [sidebarItems, setSidebarItems] = useState<SidebarNode[]>([
     { type: 'tab', id: -17, url: PORTFOLIO_URL, title: 'Emily Louie' },
-    { type: 'folder', id: -18, label: 'Build', expanded: true, children: [
-      { type: 'tab', id: -19, url: 'https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond', title: 'Scaling BUILD for the US and Beyond' },
-    ] },
     { type: 'folder', id: -1, label: '2026', expanded: true, children: [
+      { type: 'folder', id: -18, label: 'Build', expanded: true, children: [
+        { type: 'tab', id: -19, url: 'https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond', title: 'Scaling BUILD for the US and Beyond' },
+      ] },
       { type: 'folder', id: -2, label: 'Agentic Studio', expanded: true, children: [
         { type: 'tab', id: 0, url: 'https://www.youtube.com/watch?v=8IcYpOl4Sdk&t=755', title: 'Tech Talks EP33 | The Future of Agentic Game Creation' },
         { type: 'tab', id: -3, url: 'https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic', title: 'Roblox Studio is Going Agentic' },
