@@ -7,6 +7,32 @@ export interface NoteItem {
   body: string // HTML string
   createdAt: number
   updatedAt: number
+  /** Explicit list position, ascending. Optional because notes persisted
+   *  before this field existed won't have one; `withOrder` backfills those
+   *  at load so everything in memory is ordered. */
+  order?: number
+}
+
+/** The one sort used everywhere notes are listed. Position is the `order`
+ *  field, so rearranging the list no longer means editing timestamps (which
+ *  also moved the date labels). Notes without an order fall back to newest
+ *  first, which is what the list did before `order` existed. */
+export function compareNotes(a: NoteItem, b: NoteItem): number {
+  const ao = a.order
+  const bo = b.order
+  if (ao != null && bo != null) return ao - bo
+  if (ao != null) return -1
+  if (bo != null) return 1
+  return b.updatedAt - a.updatedAt
+}
+
+/** Give every note an order, preserving the order they are currently shown
+ *  in, then hand back a new array. Runs once at load. */
+function withOrder(notes: NoteItem[]): NoteItem[] {
+  if (notes.every((n) => n.order != null)) return notes
+  const sorted = [...notes].sort(compareNotes)
+  const assigned = new Map(sorted.map((n, i) => [n.id, i]))
+  return notes.map((n) => ({ ...n, order: assigned.get(n.id) }))
 }
 
 export interface Folder {
@@ -92,6 +118,7 @@ const DEFAULT_NOTES: NoteItem[] = [
     body: `<h1>welcome to my desktop</h1><p>I was fortunate to study at an Apple distinguished school for elementary and junior high school. It was here that I learned how to edit videos for book reports, tinkered with robots before I could operate a car, and realized that the rule of thirds always makes for interesting photo composition.</p><p>This technical knowledge coupled with my showmanship was and still continues to be a reflection of my craft. I\u2019m a hands-on designer and the best work happens when I create, entertain, fail, and create again until I succeed.</p><p>Currently at Roblox building AI tools for creators, asset management tooling, and a bunch of other cool things.</p><p>In my free time, I run marathons, create with my hands, study fashion and pop culture trends, and watch a bunch of movies to fill my Letterboxd.</p>`,
     createdAt: now - 86400000 * 4,
     updatedAt: now - 86400000 * 4,
+    order: 2,
   },
   {
     id: makeId(),
@@ -100,6 +127,7 @@ const DEFAULT_NOTES: NoteItem[] = [
     body: `<h1>my history</h1><p class="section-header">My education</p><p>Fight on. I graduated with my BA in Communication at Annenberg and my MS in Production Innovation at Jimmy Iovine and Dr Dre\u2019s Academy.</p><p class="section-header">My values</p><p>Fail fast and often.<br>Practice makes permanent.</p><p class="section-header">My work</p><p>Roblox<br>2022\u2013Present</p><p>I design for Roblox Build, empowering users to be game creators with words and text. I previously led design for Roblox\u2019s Assistant, Asset permissions, Creator Store, and Music.</p><p>In my time at Roblox, I have been a champion of vibe coding and empowering designers to strengthen their storytelling capabilities through delightful, interactive prototypes.</p><p>I love being in the weeds of building and creating something awesome for creators.</p>`,
     createdAt: now - 86400000 * 3,
     updatedAt: now - 86400000 * 3,
+    order: 1,
   },
   {
     id: makeId(),
@@ -108,6 +136,7 @@ const DEFAULT_NOTES: NoteItem[] = [
     body: `<h1>about this site</h1><p>Hi! I'm Emily and I built this to be a 1 to 1 reflection of my laptop.</p><p>I live by director Bong Joon Ho\u2019s favorite quote by Martin Scorsese, \u201CThe most personal is the most creative.\u201D I am a believer that our devices are the most personal, unique things about us and I wanted to share something personal about me with you. Take a peek into my brain and things I\u2019ve built with collaborators.</p><p></p><p>I am so glad that you\u2019re here. Poke around :)</p>`,
     createdAt: now - 86400000 * 2,
     updatedAt: now - 86400000 * 2,
+    order: 0,
   },
 ]
 
@@ -115,7 +144,7 @@ function getInitialData() {
   const stored = loadFromStorage()
   if (!stored) {
     saveSeededTitles(new Set(DEFAULT_NOTES.map((n) => n.title)))
-    return { folders: DEFAULT_FOLDERS, notes: DEFAULT_NOTES }
+    return { folders: DEFAULT_FOLDERS, notes: withOrder(DEFAULT_NOTES) }
   }
 
   // Returning user: backfill any newly-seeded notes (by title) they've never seen.
@@ -133,10 +162,10 @@ function getInitialData() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ folders: stored.folders, notes: merged }))
     } catch { /* ignore */ }
-    return { folders: stored.folders, notes: merged }
+    return { folders: stored.folders, notes: withOrder(merged) }
   }
 
-  return stored
+  return { folders: stored.folders, notes: withOrder(stored.notes) }
 }
 
 export const useNotesStore = create<NotesState>((set, get) => {
@@ -154,7 +183,7 @@ export const useNotesStore = create<NotesState>((set, get) => {
     selectFolder: (id) => {
       const { notes } = get()
       const filtered = notes.filter((n) => n.folderId === id)
-      const sorted = [...filtered].sort((a, b) => b.updatedAt - a.updatedAt)
+      const sorted = [...filtered].sort(compareNotes)
       set({ selectedFolderId: id, selectedNoteId: sorted[0]?.id ?? null, searchQuery: '' })
     },
 
@@ -170,6 +199,7 @@ export const useNotesStore = create<NotesState>((set, get) => {
         body: '<h1>New Note</h1><p></p>',
         createdAt: Date.now(),
         updatedAt: Date.now(),
+        order: Math.min(0, ...notes.map((n) => n.order ?? 0)) - 1,
       }
       const updated = [newNote, ...notes]
       set({ notes: updated, selectedNoteId: newNote.id })
@@ -191,7 +221,7 @@ export const useNotesStore = create<NotesState>((set, get) => {
       let nextSelected = selectedNoteId
       if (selectedNoteId === id) {
         const filtered = updated.filter((n) => n.folderId === selectedFolderId)
-        const sorted = [...filtered].sort((a, b) => b.updatedAt - a.updatedAt)
+        const sorted = [...filtered].sort(compareNotes)
         nextSelected = sorted[0]?.id ?? null
       }
       set({ notes: updated, selectedNoteId: nextSelected })

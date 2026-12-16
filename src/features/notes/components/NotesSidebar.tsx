@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNotesStore } from '../../../stores/notes-store'
+import { compareNotes, useNotesStore } from '../../../stores/notes-store'
 
 /**
  * Notes accent — darkened gold for the active-note row background.
@@ -48,7 +48,7 @@ export function NotesSidebar({
 
   const [hoveredNoteId, setHoveredNoteId] = useState<string | null>(null)
 
-  const sorted = [...notes].sort((a, b) => b.updatedAt - a.updatedAt)
+  const sorted = [...notes].sort(compareNotes)
 
   return (
     <div
