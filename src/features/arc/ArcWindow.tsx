@@ -988,6 +988,11 @@ function proxyCacheSet(url: string, blobUrl: string) {
  * what the proxy cache is keyed on. */
 const PORTFOLIO_URL = 'https://emilyhopeis.cool'
 
+/* The pinned portfolio tab is what Arc lands on, so its id is shared between
+ * the sidebar tree and the initial activeTabId below. If these two drift
+ * apart the page loads but no sidebar row is highlighted. */
+const PORTFOLIO_TAB_ID = -17
+
 const BOOKMARK_URLS = [
   PORTFOLIO_URL,
   'https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic',
@@ -1534,7 +1539,7 @@ export function ArcWindow({
   const rectRef = useRef(rect)
 
   /* ── navigation state (works for both webview & iframe) ── */
-  const INITIAL_URL = 'https://www.youtube.com/watch?v=8IcYpOl4Sdk&t=755'
+  const INITIAL_URL = PORTFOLIO_URL
   const [history, setHistory] = useState<string[]>([INITIAL_URL])
   const [historyIndex, setHistoryIndex] = useState(0)
   const currentUrl = historyIndex >= 0 ? history[historyIndex] : ''
@@ -1654,7 +1659,7 @@ export function ArcWindow({
 
   const [searchOpen, setSearchOpen] = useState(false)
   const [sidebarItems, setSidebarItems] = useState<SidebarNode[]>([
-    { type: 'tab', id: -17, url: PORTFOLIO_URL, title: 'Emily Louie' },
+    { type: 'tab', id: PORTFOLIO_TAB_ID, url: PORTFOLIO_URL, title: 'Emily Louie' },
     { type: 'folder', id: -1, label: '2026', expanded: true, children: [
       { type: 'folder', id: -18, label: 'Build', expanded: true, children: [
         { type: 'tab', id: -19, url: 'https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond', title: 'Scaling BUILD for the US and Beyond' },
@@ -1684,7 +1689,7 @@ export function ArcWindow({
     ] },
   ])
   const nextNodeId = useRef(1)
-  const [activeTabId, setActiveTabId] = useState<number | null>(0)
+  const [activeTabId, setActiveTabId] = useState<number | null>(PORTFOLIO_TAB_ID)
   const pendingNewTab = useRef(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => window.innerWidth < MOBILE_BREAKPOINT)
   const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT)
