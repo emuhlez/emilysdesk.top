@@ -6,12 +6,14 @@ import figmaIconUrl from '../../dock icons/Figma.svg?url'
 import notesIconUrl from '../../dock icons/Notes.svg?url'
 import photosIconUrl from '../../dock icons/Photos.svg?url'
 import messagesIconUrl from '../../dock icons/Messages.svg?url'
+import contactIconUrl from '../../dock icons/Contact.svg?url'
 import trashIconUrl from '../../dock icons/Trash.svg?url'
 import { ArcWindow } from '../features/arc/ArcWindow'
 import { MessagesWindow } from '../features/messages/MessagesWindow'
 import { NotesWindow } from '../features/notes/NotesWindow'
 import { PhotosWindow } from '../features/photos/PhotosWindow'
 import { RobloxStudioWindow } from '../features/roblox-studio/RobloxStudioWindow'
+import { ContactWindow } from '../features/contact/ContactWindow'
 
 export interface AppDefinition {
   id: string
@@ -69,6 +71,13 @@ export const APP_REGISTRY: Record<string, AppDefinition> = {
     iconUrl: messagesIconUrl,
     windowComponent: MessagesWindow,
   },
+  contact: {
+    id: 'contact',
+    name: 'Contact',
+    menuItems: ['File', 'Edit', 'Window', 'Help'],
+    iconUrl: contactIconUrl,
+    windowComponent: ContactWindow,
+  },
   trash: {
     id: 'trash',
     name: 'Trash',
@@ -90,4 +99,5 @@ export const DOCK_ORDER: string[] = [
   'roblox-studio',
   'notes',
   'photos',
+  'contact',
 ]
