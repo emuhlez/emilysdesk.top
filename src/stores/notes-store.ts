@@ -138,6 +138,15 @@ const DEFAULT_NOTES: NoteItem[] = [
     updatedAt: now - 86400000 * 2,
     order: 0,
   },
+  {
+    id: makeId(),
+    folderId: 'personal',
+    title: 'what people say about me',
+    body: `<h1>what people say about me</h1><p>\u201CEmily\u2019s prototyping set the bar for our team. She turned rough concepts into high-fidelity, interactive prototypes that repeatedly became the team\u2019s source of truth for engineering handoff. That work shipped: Planning Mode launched in April, a major Assistant milestone she drove alongside her collaborators.\u201D</p><p>\u201CShe engaged deeply with product constraints and engineering unknowns and pushed back constructively on open questions. She handled changing priorities especially well: when scope shifted, she jumped on it fast and designed cleanly around the new limitation rather than losing momentum.\u201D</p>`,
+    createdAt: now - 86400000 * 5,
+    updatedAt: now - 86400000 * 5,
+    order: 3,
+  },
 ]
 
 function getInitialData() {
@@ -156,7 +165,12 @@ function getInitialData() {
   )
 
   if (toAdd.length > 0) {
-    const merged = [...stored.notes, ...toAdd]
+    /* Drop the authored order on newcomers: it is only meaningful relative to
+     * the other seeds. Against a returning visitor's notes, which predate the
+     * field, an absolute order would sort the new note to the top. Without it
+     * withOrder places it by date, which is how seeded notes landed before
+     * `order` existed. */
+    const merged = [...stored.notes, ...toAdd.map(({ order: _order, ...rest }) => rest)]
     const allSeenTitles = new Set([...seenSeededTitles, ...DEFAULT_NOTES.map((n) => n.title)])
     saveSeededTitles(allSeenTitles)
     try {
