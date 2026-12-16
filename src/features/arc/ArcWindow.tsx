@@ -781,7 +781,7 @@ const SAVED_LINKS = [
   { label: 'LinkedIn – Emily Louie', url: 'https://www.linkedin.com/in/emilyhlouie/', icon: 'linkedin', color: '#0A66C2' },
   { label: 'Letterboxd – emuhlez', url: 'https://letterboxd.com/emuhlez/', icon: 'letterboxd', color: '#00E054' },
   { label: 'Strava – Emily Louie', url: 'https://www.strava.com/athletes/63689786', icon: 'strava', color: '#FC4C02' },
-  { label: 'GitHub – emilyhlouie', url: 'https://github.com/emilyhlouie', icon: 'github', color: '#8B5CF6' },
+  { label: 'GitHub – emuhlez', url: 'https://github.com/emuhlez', icon: 'github', color: '#8B5CF6' },
   { label: 'Spotify – Emily', url: 'https://open.spotify.com/', icon: 'spotify', color: '#1DB954' },
 ] as const
 
