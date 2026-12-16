@@ -4,6 +4,7 @@ import { DockablePanel } from '../shared/DockablePanel'
 import { useDockingStore } from '../../store/dockingStore'
 import { useEditorStore } from '../../store/editorStore'
 import { usePlanExecutor } from '../../ai/use-plan-executor'
+import { useBackgroundTaskRunner } from '../../ai/use-background-task-runner'
 import { usePlanStore } from '../../store/planStore'
 import { useConversationStore } from '../../store/conversationStore'
 import { TasksDropdown } from './TasksDropdown'
@@ -100,6 +101,11 @@ export function AIAssistant() {
   // Messages from persisted conversations for display
   const conversationMessages = activeConversation?.messages ?? []
   usePlanExecutor()
+  /* Drains the background task queue. Without this mounted, enqueueTask
+   * pushes a task that nothing ever picks up, so every prompt sits at
+   * 'Queued' forever. The work itself is local (keyword-engine), so this
+   * needs no server. */
+  useBackgroundTaskRunner()
   const pendingViewportMessage = useConversationStore((s) => s.pendingViewportMessage)
   const enqueueTask = useBackgroundTaskStore((s) => s.enqueueTask)
   const activePlan = usePlanStore((s) => s.activePlan)
